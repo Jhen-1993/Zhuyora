@@ -42,6 +42,14 @@ Two-stage Yubao progression uses the original zhuyora-secret-v1 save. Its additi
 
 ## Daji transformation and dual collectible
 
-The updated performance uses an initial fictional fox-enchantress portrait, a four-pose commander sheet (shield wind-up, shield sweep, raised foot, foot-and-axe-shaft impact), image-fragment shattering and impact effects. Dialogue is split into four clips to cue the rebuttal and actions. A completed seal shows the colored enchantress in front and a larger dark commander silhouette behind her in assets/daji-shadow-seal.png; the performance’s commander pose remains separate from the reward artwork. The research introduction now appears after the action, without interrupting the transformation. See daji-image-prompts.md for exact built-in image_gen prompts.
+The updated performance uses an initial fictional fox-enchantress portrait, a four-pose commander sheet (shield wind-up, shield sweep, raised foot, foot-and-axe-shaft impact), image-fragment shattering and impact effects. Dialogue is split into four clips to cue the rebuttal and actions. A completed seal shows the colored enchantress in front and a larger dark commander silhouette behind her in assets/daji-shadow-seal.webp; the performance’s commander pose remains separate from the reward artwork. The research introduction now appears after the action, without interrupting the transformation.
 
 All four old progress fields and the fixed-nine-book rule remain unchanged. Browser automation was unavailable in this chat; control-model tests do not certify on-device visual smoothness.
+
+## 2026-12-09 awakened seals
+
+All nine story worlds now keep separate initial and completed artwork. Nezha uses the existing spear-and-wheels action illustration; Hou Yi uses a full-draw bow illustration; Wukong, Nüwa, Chang’e and Kavalan have new story-action seal compositions. Daji retains the enchantress with commander-shadow composition. The snake bride’s completed seal shows bride and prince; the Tsou seal depicts ancestors emerging from leaves. Generated figures and clothing are symbolic illustrations, not historical or traditional-dress reconstructions. Source versions are recorded in stories.md. All new raster illustrations were made with built-in image_gen from the existing project artwork; exact prompts are preserved in work/awakened-seal-prompts.json in the development workspace.
+
+The snake’s dialogue now uses the full text supplied by the user, with English translation and three local zh-TW Microsoft Zhiwei synthesized clips. These are a male-voice audition, not an approved acting performance. Original audio files remain preserved.
+
+Live in-app browser checks on 2026-12-09 confirmed both new transformations, their completed images, twenty before/after preview images, the new three-part dialogue, and a 390-pixel mobile dialog without horizontal overflow. Motion is layered CSS artwork, not fully rigged or lip-synchronized film. Preview controls remain excluded by the production packaging script.

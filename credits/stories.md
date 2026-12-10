@@ -65,13 +65,17 @@ Adapted from Paiwan story introductions by the National Museum of Prehistory and
 - [史前館：百步蛇故事](https://icloud.nmp.gov.tw/Library/EPaperContent?a=212&id=203&nid=754)
 - [臺中市文化局：故事介紹](https://www.culture.taichung.gov.tw/media/826082/文化臺中-no03-文化書摘.pdf)
 
+2026-12-08 圖像更新：結局採旋風中百步蛇化為王子的演出，完成印記為新娘與王子。這個視覺情節另參考使用者指定的[胖叔叔〈百步蛇的新娘〉說故事企畫](https://blog.udn.com/abi803/2287208)，非逐字採用其現代劇本。人物與服飾為繪本式象徵設計。
+
+Visual update: the snake transforms into a prince in a whirlwind; the completed seal depicts the bride and prince. This visual episode also draws on the user-selected storytelling plan linked above, without reproducing its script. Figures and clothing are symbolic storybook designs.
+
 ## 鄒族：楓樹與天神足跡 / Tsou: The Tree and Divine Footprints
 
 分類：臺灣原住民族神話 · 鄒族 / Indigenous Taiwanese mythology · Tsou
 
-依原民會《原住民族文獻》與臺灣光華介紹改寫哈莫搖樹、天神足跡主幹。哈莫與妮芙努（亦譯尼弗努）的名稱、造人方式與事件安排隨版本而異，不拼接為唯一正史。圖像只畫樹葉、山與足跡，不臆造神祇、族服或祭儀。
+依《原住民族文獻》與臺灣光華介紹改寫。採哈莫在玉山搖落楓葉化人的版本；文獻亦記楓果化人。不同版本也有妮芙努造人或播種造人的敘述，不視為哈莫的女性形象。完成印記以樹葉、祖先與足跡象徵誕生與家園；人物和服飾為插圖創作，非神祇肖像或傳統服飾復原。不固定葉片、果實與性別的對應。
 
-An original learning retelling based on the Indigenous Peoples Council journal and Taiwan Panorama accounts of Hamo, the tree and divine footprints. Names, creation events and their order vary by version, including Nivunu. The artwork uses trees, mountains and footprints without inventing divine portraits, traditional clothing or rituals.
+Adapted from Indigenous Peoples Literature and Taiwan Panorama. This retelling uses Hamo shaking leaves into people on Jade Mountain; a fruit-to-human variant is also recorded. Other accounts describe Nivnu or sowing people; Nivnu is not presented as Hamo in a female form. The completed seal depicts ancestors, leaves and footprints symbolically. Figures and clothing are illustrative, not portraits of deities or reconstructions of traditional dress. No fixed leaf/fruit-to-gender mapping is asserted.
 
 - [閱讀參考來源](https://ihc.cip.gov.tw/EJournal/EJournalCat/461)
 - [臺灣光華／外交部：天神足跡之處](https://taiwanngo.tw/Post/86989)

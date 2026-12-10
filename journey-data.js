@@ -58,4 +58,4 @@ const JOURNEY={title:'西遊記',english:'Journey to the West',version:1,chapter
   ['悟空很開心，大家完成了這段旅程。','Wukong is happy. Together, they have completed their journey.']],build:['悟空','很','開心。'],buildEn:'Wukong is happy.',culture:['原著中，悟空最後成為「鬥戰勝佛」。這裡是主要情節的入門短篇改寫。','In the original, Wukong becomes the Victorious Fighting Buddha. This short retelling selects the main story arc.']}
 ]};
 // Reuse exact authored text as audio jobs; no dictionary explanations.
-JOURNEY.chapters.forEach((c,i)=>{c.words.forEach((w,j)=>{w.audio=`story-audio/c${i+1}-w${j+1}-v2.wav`;w.slowAudio=`story-audio/c${i+1}-w${j+1}-slow-v2.wav`;});c.lines=c.lines.map(([zh,en],j)=>({zh,en,audio:`story-audio/c${i+1}-s${j+1}.wav`}));});
+JOURNEY.chapters.forEach((c,i)=>{c.words.forEach((w,j)=>{w.audio=`story-audio/c${i+1}-w${j+1}-v2.mp3`;w.slowAudio=`story-audio/c${i+1}-w${j+1}-slow-v2.mp3`;});c.lines=c.lines.map(([zh,en],j)=>({zh,en,audio:`story-audio/c${i+1}-s${j+1}.mp3`}));});

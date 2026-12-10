@@ -1,0 +1,29 @@
+/* Two story-specific reveals; starting art stays intact until the new art loads. */
+.story-transformation{display:none;position:absolute;inset:0;pointer-events:none}
+.story-transformation img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.transform-after{opacity:0}
+.finale-dialog.transformation-ready[data-phase=act] .story-transformation{display:block}
+.finale-dialog.transformation-ready[data-phase=act] .finale-main{opacity:0;animation:none}
+.finale-dialog.transformation-ready[data-phase=act] .transform-before{animation:story-before 7.2s ease-in-out both}
+.finale-dialog.transformation-ready[data-phase=act] .transform-after{animation:story-after 7.2s ease-in-out both}
+.transform-wind{position:absolute;left:7%;top:calc(16% + var(--i)*15%);width:86%;height:24%;border:8px solid #efdfc9;border-left-color:transparent;border-right-color:transparent;border-radius:50%;opacity:0;filter:blur(2px);transform:rotate(-12deg)}
+.finale-dialog[data-phase=act] .transform-wind{animation:snake-whirl 7.2s ease-in-out both}
+.transform-wind:nth-last-child(2){border-color:#b5a3b4 transparent;border-width:13px}
+.transform-leaf{position:absolute;left:calc(10% + var(--i)*6.6%);top:calc(6% + var(--i)*2%);width:8%;height:8%;background:#c98967;clip-path:polygon(50% 0,60% 30%,95% 12%,78% 53%,100% 65%,60% 78%,54% 100%,46% 100%,40% 78%,0 65%,22% 53%,5% 12%,40% 30%);opacity:0}
+.transform-leaf:nth-child(3n){background:#dfa26e}
+.finale-dialog[data-phase=act] .transform-leaf{animation:ancestor-leaves 7.2s ease-in-out both}
+.finale-tsou.transformation-ready[data-phase=act] .transform-after{animation:ancestors-emerge 7.2s ease-in-out both}
+@keyframes story-before{0%,25%{opacity:1;transform:scale(1)}55%,100%{opacity:0;transform:scale(.96)}}
+@keyframes story-after{0%,32%{opacity:0;transform:translateY(12px) scale(.95);filter:brightness(1.4)}66%,100%{opacity:1;transform:none;filter:none}}
+@keyframes snake-whirl{0%,10%{opacity:0;transform:translateY(25px) rotate(-25deg) scale(.65)}30%{opacity:.8;transform:translateY(-8px) rotate(12deg) scale(1.05)}42%{opacity:.95;transform:translateY(-20px) rotate(-15deg) scale(1.1)}56%{opacity:.65;transform:translateY(-32px) rotate(18deg) scale(1.2)}76%,100%{opacity:0;transform:translateY(-65px) rotate(35deg) scale(1.4)}}
+@keyframes ancestor-leaves{0%,8%{opacity:0;transform:translateY(-20px) rotate(-30deg)}20%{opacity:1}52%{opacity:1;transform:translateY(180px) rotate(130deg)}80%,100%{opacity:0;transform:translateY(240px) rotate(170deg) scale(.4)}}
+@keyframes ancestors-emerge{0%,28%{opacity:0;clip-path:inset(0 0 100% 0);filter:brightness(1.3)}55%{opacity:1;clip-path:inset(0 0 20% 0)}76%,100%{opacity:1;clip-path:inset(0);filter:none}}
+.finale-dialog.reduced .story-transformation{display:none!important}
+@media(prefers-reduced-motion:reduce){.story-transformation{display:none!important}}
+.seal-comparison{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.seal-comparison summary{cursor:pointer;color:var(--primary);min-height:44px}
+.seal-comparison-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.seal-comparison figure{margin:0;text-align:center;min-width:0}
+.seal-comparison img{display:block;width:100%;height:155px;object-fit:contain}
+.seal-comparison figcaption{font-size:14px;line-height:1.5}
+@media(max-width:600px){.finale-dialog .finale-scene{max-width:100%;overflow:clip}}

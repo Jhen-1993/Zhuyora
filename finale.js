@@ -14,7 +14,7 @@ const Finale=(()=>{
   dialog.setAttribute('aria-label',`${spec.title} / ${spec.en}`);
   const make=(tag,cls,zh,en)=>node(tag,cls,zh,en);
   const controls=make('div','finale-controls');
-  const sound=action(muted?'開啟聲音':'靜音',muted?'Sound on':'Mute',()=>{muted=!muted;try{localStorage.setItem('zhuyora-finale-sound',muted?'off':'on');}catch{}bilingual(sound,muted?'開啟聲音':'靜音',muted?'Sound on':'Mute');if(muted){audioCtx?.close().catch(()=>{});stopSpeech();speechDone=true;dajiSilent();finishAct();}else{chime();if(['act','complete'].includes(dialog.dataset.phase))speak();}},'finale-control');
+  const sound=action(muted?'開啟聲音':'靜音',muted?'Sound on':'Mute',()=>{muted=!muted;try{localStorage.setItem('zhuyora-finale-sound',muted?'off':'on');}catch{}bilingual(sound,muted?'開啟聲音':'靜音',muted?'Sound on':'Mute');if(muted){audioCtx?.close().catch(()=>{});stopSpeech();speechDone=true;dajiSilent();releaseArrow();finishAct();}else{chime();if(['act','complete'].includes(dialog.dataset.phase))speak();}},'finale-control');
   const motionLabel=make('label','finale-motion');const motion=make('input','');motion.type='checkbox';motion.checked=reduced||systemReduced();motionLabel.append(motion,make('span','','減少動態','Reduce motion'));
   const skip=action('略過動畫','Skip',()=>close(),'finale-control');controls.append(sound,motionLabel,skip);
   const scene=make('div','finale-scene');const target=make('div','finale-character');
@@ -27,8 +27,18 @@ const Finale=(()=>{
    if(spec.id==='nezha'){for(let i=0;i<2;i++){const wheel=make('div','action-wheel');wheel.style.setProperty('--wheel',i);rig.append(wheel);}}
    target.append(rig);
   }
-  if(spec.id==='yubao'){const sprite=make('div','yubao-sprite');sprite.setAttribute('aria-hidden','true');target.append(sprite);const probe=new Image();probe.onload=()=>dialog.classList.add('sprite-ready');probe.src='assets/yubao-states.png';}
-  if(spec.id==='snake-bride'){const sprite=make('div','bride-sprite');sprite.setAttribute('aria-hidden','true');target.append(sprite);const probe=new Image();probe.onload=()=>dialog.classList.add('sprite-ready');probe.src='assets/snake-bride-states.png';}
+  if(spec.id==='yubao'){const sprite=make('div','yubao-sprite');sprite.setAttribute('aria-hidden','true');target.append(sprite);const probe=new Image();probe.onload=()=>dialog.classList.add('sprite-ready');probe.src='assets/yubao-states.webp';}
+  if(spec.id==='snake-bride'&&!script.transformArt){const sprite=make('div','bride-sprite');sprite.setAttribute('aria-hidden','true');target.append(sprite);const probe=new Image();probe.onload=()=>dialog.classList.add('sprite-ready');probe.src='assets/snake-bride-states.webp';}
+  if(script.transformArt){
+   const rig=make('div','story-transformation');rig.setAttribute('aria-hidden','true');
+   const before=make('img','transform-before');before.alt='';before.src=script.entranceArt||spec.art;
+   const after=make('img','transform-after');after.alt='';
+   after.onload=()=>{if(!closed)dialog.classList.add('transformation-ready');};
+   after.onerror=()=>dialog.classList.remove('transformation-ready');after.src=script.transformArt;
+   rig.append(before,after);
+   for(let i=0;i<(spec.id==='snake-bride'?4:12);i++){const fx=make('span',spec.id==='snake-bride'?'transform-wind':'transform-leaf');fx.style.setProperty('--i',i);rig.append(fx);}
+   target.append(rig);
+  }
   if(script.sprite){
    const rig=make('div','character-sprite-rig');rig.setAttribute('aria-hidden','true');
    for(const cls of spec.id==='nuwa'?['character-sprite sprite-upper','character-sprite sprite-tail']:['character-sprite']){const layer=make('div',cls);layer.style.backgroundImage=`url("${script.sprite}")`;rig.append(layer);}
@@ -83,11 +93,16 @@ const Finale=(()=>{
    if(index===1){dajiCue('shatter');later(()=>dajiCue('shield'),1100);}
    if(index===3){dajiCue('raise');later(()=>dajiCue('stomp'),750);later(()=>dajiCue('hold'),1800);}
   }
+  let releaseDone=!script.releaseOnEnd,releaseStarted=false;
+  function releaseArrow(){
+   if(!script.releaseOnEnd||releaseStarted||closed||motion.checked||dialog.dataset.phase!=='act')return;
+   releaseStarted=true;dialog.dataset.arrow='release';later(()=>{releaseDone=true;finishAct();},1100);
+  }
   function stopSpeech(){voiceToken++;clearTimeout(voiceTimer);voiceTimer=null;if(voice){voice.onended=voice.onerror=null;voice.pause();voice=null;}quoteLines.forEach(p=>p.classList.remove('is-speaking'));}
   const clear=()=>{timers.forEach(clearTimeout);timers=[];animation?.cancel();animation=null;stopSpeech();};
   function speak(){
    if(closed)return;stopSpeech();speechDone=false;voiceStatus.textContent='';const token=voiceToken;let at=0;
-   const finish=()=>{if(closed||token!==voiceToken)return;stopSpeech();speechDone=true;finishAct();};
+   const finish=()=>{if(closed||token!==voiceToken)return;stopSpeech();speechDone=true;releaseArrow();finishAct();};
    const failed=()=>{if(closed||token!==voiceToken)return;bilingual(voiceStatus,'語音未播放，請按「聽台詞」重試。','Audio did not play. Press Listen to dialogue to retry.');dajiSilent();finish();};
    const next=()=>{
     if(closed||token!==voiceToken)return;clearTimeout(voiceTimer);quoteLines.forEach(p=>p.classList.remove('is-speaking'));
@@ -97,7 +112,7 @@ const Finale=(()=>{
    };next();
   }
   function showSeal(){img.src=spec.art;stage('seal',rewardZh,rewardEn);chime();later(spec.preview?finish:flyHome,2500);}
-  function finishAct(){if(closed||dialog.dataset.phase!=='act'||!actReady||!speechDone||!dajiDone)return;if(script.introAfter){stage('intro',spec.title,spec.en);introduction.hidden=false;introduction.querySelector('button').focus();return;}showSeal();}
+  function finishAct(){if(closed||dialog.dataset.phase!=='act'||!actReady||!speechDone||!dajiDone||!releaseDone)return;if(script.introAfter){stage('intro',spec.title,spec.en);introduction.hidden=false;introduction.querySelector('button').focus();return;}showSeal();}
   function chime(){if(muted||closed)return;try{if(!audioCtx||audioCtx.state==='closed')audioCtx=new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume().catch(()=>{});[523.25,659.25,783.99].forEach((hz,i)=>{const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),t=audioCtx.currentTime+i*.12;osc.frequency.value=hz;gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.035,t+.02);gain.gain.exponentialRampToValueAtTime(.001,t+.42);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(t);osc.stop(t+.45);});}catch{}}
   function stage(name,zh,en){dialog.dataset.phase=name;bilingual(caption,zh,en);}
   function finish(){clear();stage('complete',spec.title,spec.en);endActions.hidden=false;skip.hidden=true;replay.focus();}
@@ -111,10 +126,10 @@ const Finale=(()=>{
    }
    later(()=>close(),1300);
   }
-  function beginAct(){stage('act',spec.title,spec.en);dajiCue('illusion');dialogue.hidden=!quoteLines.length;if(!muted&&quoteLines.length)speak();else dajiSilent();later(()=>{actReady=true;finishAct();},script.duration||4200);}
+  function beginAct(){stage('act',spec.title,spec.en);dajiCue('illusion');dialogue.hidden=!quoteLines.length;if(!muted&&quoteLines.length)speak();else{dajiSilent();if(script.releaseOnEnd)later(releaseArrow,4000);}later(()=>{actReady=true;finishAct();},script.duration||4200);}
   function start(){
    if(closed)return;
-   clear();dajiAt=-1;dajiDone=!script.commandSprite;dajiFallback=false;dialog.dataset.dajiBeat='';img.src=script.entranceArt||spec.art;actReady=false;speechDone=true;dialogue.hidden=true;introduction.hidden=true;voiceStatus.textContent='';endActions.hidden=true;skip.hidden=false;dialog.classList.remove('reduced');
+   clear();releaseDone=!script.releaseOnEnd;releaseStarted=false;dialog.dataset.arrow=script.releaseOnEnd?'draw':'';dajiAt=-1;dajiDone=!script.commandSprite;dajiFallback=false;dialog.dataset.dajiBeat='';img.src=script.entranceArt||spec.art;actReady=false;speechDone=true;dialogue.hidden=true;introduction.hidden=true;voiceStatus.textContent='';endActions.hidden=true;skip.hidden=false;dialog.classList.remove('reduced');
    if(motion.checked){img.src=spec.art;dialog.classList.add('reduced');stage('complete',spec.title,spec.en);dialogue.hidden=!quoteLines.length;endActions.hidden=false;skip.hidden=true;introduction.hidden=!script.intro;if(script.intro)introduction.querySelector('button').hidden=true;return;}
    if(script.intro)introduction.querySelector('button').hidden=false;
    stage('assemble',isFull?'九枚印記，點亮新的篇章':isYubao?'三枚印記打開了書':'六片拼圖回到原位',isFull?'Nine seals light up a new chapter.':isYubao?'Three seals open the book.':'Six pieces come together.');

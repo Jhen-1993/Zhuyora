@@ -17,8 +17,9 @@ const Journey=(()=>{
  function back(next='home'){return button('返回','Back',()=>leave(next),'back-button');}
  function hero(count=fragments()){
   const box=wrap('div','wukong-stage');box.setAttribute('role','img');box.setAttribute('aria-label',count===6?`${JOURNEY.character} / ${JOURNEY.characterEn}, complete`:`${JOURNEY.character} ${count}/6 / ${JOURNEY.characterEn} puzzle ${count}/6`);
-  const base=wrap('img',count===6?'wukong-complete':'wukong-ghost');base.src=JOURNEY.art;base.alt='';box.append(base);
-  if(count<6){const order=[4,5,2,3,0,1];for(let i=0;i<6;i++){if(!progress.completed.includes(JOURNEY.chapters[i].id))continue;const p=order[i],row=Math.floor(p/2),col=p%2;const piece=wrap('img','wukong-piece');piece.src=JOURNEY.art;piece.alt='';piece.style.clipPath=`inset(${row*100/3}% ${(1-col)*50}% ${(2-row)*100/3}% ${col*50}%)`;box.append(piece);}}
+  const portrait=count===6?JOURNEY.art:(JOURNEY.previewArt||JOURNEY.art);
+  const base=wrap('img',count===6?'wukong-complete':'wukong-ghost');base.src=portrait;base.alt='';box.append(base);
+  if(count<6){const order=[4,5,2,3,0,1];for(let i=0;i<6;i++){if(!progress.completed.includes(JOURNEY.chapters[i].id))continue;const p=order[i],row=Math.floor(p/2),col=p%2;const piece=wrap('img','wukong-piece');piece.src=portrait;piece.alt='';piece.style.clipPath=`inset(${row*100/3}% ${(1-col)*50}% ${(2-row)*100/3}% ${col*50}%)`;box.append(piece);}}
   return box;
  }
  function storeNotice(){if(!storageOK)root().append(wrap('p','storage-warning','此瀏覽器無法儲存進度，離開後可能遺失。','This browser cannot save progress. It may be lost when you leave.'));}
@@ -85,11 +86,11 @@ const Journey=(()=>{
  function records(){const values={};for(const world of STORY_WORLDS){try{values[world.id]=JSON.parse(localStorage.getItem(world.storageKey));}catch{values[world.id]=null;}}values[JOURNEY.id]=progress;return values;}
  const sealIds=()=>SecretRules.seals(records());
  function saveSecret(){try{localStorage.setItem('zhuyora-secret-v1',JSON.stringify(secret));}catch{storageOK=false;}}
- function hubNav(){const nav=wrap('div','hub-nav');nav.append(button('選故事','Choose a story',()=>leave('library'),'secondary'),button('我的收藏','My collection',()=>leave('collection'),'secondary'),button('先學注音','Learn Zhuyin first',()=>{activateTab('practice');showPracticeMode('guided');},'back-button'));if(SecretRules.awake(secret)){const pet=wrap('div','journey-companion'),image=wrap('img','');image.src=SecretRules.masterAwake(secret)?'assets/yubao-full.png':'assets/yubao.png';image.alt='';pet.append(image,wrap('span','',SecretRules.masterAwake(secret)?'語寶・完整覺醒':'小語寶',SecretRules.masterAwake(secret)?'Yubao · Fully awakened':'Little Yubao'));nav.append(pet);}return nav;}
+ function hubNav(){const nav=wrap('div','hub-nav');nav.append(button('選故事','Choose a story',()=>leave('library'),'secondary'),button('我的收藏','My collection',()=>leave('collection'),'secondary'),button('先學注音','Learn Zhuyin first',()=>{activateTab('practice');showPracticeMode('guided');},'back-button'));if(SecretRules.awake(secret)){const pet=wrap('div','journey-companion'),image=wrap('img','');image.src=SecretRules.masterAwake(secret)?'assets/yubao-full.webp':'assets/yubao.webp';image.alt='';pet.append(image,wrap('span','',SecretRules.masterAwake(secret)?'語寶・完整覺醒':'小語寶',SecretRules.masterAwake(secret)?'Yubao · Fully awakened':'Little Yubao'));nav.append(pet);}return nav;}
  function library(){
   root().append(hubNav(),wrap('p','route-note','依編號由淺入深，也可以自由選故事。','Follow the numbered path, or choose any story.'));const row=wrap('div','story-library');const all=records();
   for(const world of STORY_WORLDS){const rule=createJourneyRules(world),state=rule.normalize(all[world.id]),count=rule.pieces(state);const card=wrap('article','world-card');
-   const image=wrap('img','world-preview');image.src=world.art;image.alt=`${world.character} / ${world.characterEn}`;
+   const image=wrap('img','world-preview');image.src=count===6?world.art:(world.previewArt||world.art);image.alt=`${world.character} / ${world.characterEn}`;
    const counts=world.chapters.map(c=>c.words.length),range=Math.min(...counts)===Math.max(...counts)?String(counts[0]):`${Math.min(...counts)}–${Math.max(...counts)}`;
    card.append(image,heading(world.title,world.english),wrap('p','world-meta',world.category||world.edition,world.categoryEn||world.editionEn),wrap('p','world-level',`${String(world.routeIndex||1).padStart(2,'0')} · ${['','入門','基礎','閱讀進階'][world.level||1]} · 每章 ${range} 詞`,`${['','Starting out','Building skills','Growing reader'][world.level||1]} · ${range} words/chapter`),wrap('p','world-progress',`${count} / 6 章 · ${count} / 6 片`,`${count} / 6 chapters · ${count} / 6 pieces`));
    const meter=wrap('progress','');meter.max=6;meter.value=count;meter.setAttribute('aria-label',`${world.title} / Chapters completed`);card.append(meter);
@@ -105,7 +106,7 @@ const Journey=(()=>{
    if(owned.includes(world.id)){const image=wrap('img','collection-portrait');image.src=world.art;image.alt=world.characterEn;card.append(image,button('重播結局','Replay finale',()=>{switchWorld(world.id);showFinale();},'secondary'));}grid.append(card);
   }
   root().append(grid,secretTeaser());const box=wrap('section','yubao-gallery');box.id='yubao-gallery';const awake=SecretRules.libraryOpen(records())&&SecretRules.awake(secret);
-  if(awake){const image=wrap('img','yubao-portrait');image.src='assets/yubao.png';image.alt='語寶，初語書靈 / Yubao, the Book Spirit';box.append(image,heading('語寶','Yubao, the Book Spirit'),wrap('p','','你好，謝謝你把聲音帶回來。','Hello. Thank you for bringing the sounds back.'),button('重播誕生動畫','Replay Yubao’s awakening',showYubao,'secondary'));}
+  if(awake){const image=wrap('img','yubao-portrait');image.src='assets/yubao.webp';image.alt='語寶，初語書靈 / Yubao, the Book Spirit';box.append(image,heading('語寶','Yubao, the Book Spirit'),wrap('p','','你好，謝謝你把聲音帶回來。','Hello. Thank you for bringing the sounds back.'),button('重播誕生動畫','Replay Yubao’s awakening',showYubao,'secondary'));}
   else box.append(wrap('div','book-mystery','？',''),heading('尚未甦醒的書靈','A sleeping Book Spirit'),wrap('p','','完成書閣的三個挑戰，與語寶見面。','Complete the library’s three quests to meet Yubao.'));
   root().append(box,masterGallery());
  }
@@ -148,7 +149,7 @@ const Journey=(()=>{
   else if(quest.solved)panel.append(button(quest.at===2?'完成挑戰':'下一題',quest.at===2?'Complete quest':'Next',questNext,'primary'));
   root().append(panel);
  }
- function showYubao(){if(!SecretRules.libraryOpen(records())||!SecretRules.awake(secret))return;view='collection';render();const slot=root().querySelector('.yubao-portrait');slot?.scrollIntoView({block:'center'});Finale.play({id:'yubao',title:'語寶',en:'Yubao, the Book Spirit',art:'assets/yubao.png',target:slot,onclose:()=>{secret.revealSeen=true;saveSecret();if(activeTab==='game'){view='collection';render();}}});}
+ function showYubao(){if(!SecretRules.libraryOpen(records())||!SecretRules.awake(secret))return;view='collection';render();const slot=root().querySelector('.yubao-portrait');slot?.scrollIntoView({block:'center'});Finale.play({id:'yubao',title:'語寶',en:'Yubao, the Book Spirit',art:'assets/yubao.webp',target:slot,onclose:()=>{secret.revealSeen=true;saveSecret();if(activeTab==='game'){view='collection';render();}}});}
 
  // The advanced route adds challenge types, not time pressure or penalties.
  let master=null;
@@ -156,7 +157,7 @@ const Journey=(()=>{
   const box=wrap('section','yubao-gallery master-gallery'),done=SecretRules.masterAwake(secret),open=SecretRules.masterOpen(secret,records());box.id='master-gallery';
   const count=SecretRules.masterRequired.filter(id=>sealIds().includes(id)).length;
   box.append(heading('語寶完整覺醒','Yubao’s full awakening'));
-  if(done){const image=wrap('img','yubao-portrait full-yubao-portrait');image.src='assets/yubao-full.png';image.alt='完整覺醒的語寶 / Fully awakened Yubao';box.append(image,wrap('p','','九枚印記與進階挑戰已完成。','Nine seals and the final challenges are complete.'),button('重播完整覺醒','Replay full awakening',showMaster,'primary'));}
+  if(done){const image=wrap('img','yubao-portrait full-yubao-portrait');image.src='assets/yubao-full.webp';image.alt='完整覺醒的語寶 / Fully awakened Yubao';box.append(image,wrap('p','','九枚印記與進階挑戰已完成。','Nine seals and the final challenges are complete.'),button('重播完整覺醒','Replay full awakening',showMaster,'primary'));}
   else box.append(wrap('p','master-counter',`${count} / 9 枚印記 · ${secret.masterCompleted.length} / 3 關`,`${count} / 9 seals · ${secret.masterCompleted.length} / 3 challenges`),wrap('p','',SecretRules.awake(secret)?'集齊這九本故事的印記，再完成三關，解鎖語寶的新裝與結局。':'先喚醒小語寶，再收集這九本故事的印記。',SecretRules.awake(secret)?'Collect the nine story seals, then complete three challenges to unlock Yubao’s new outfit and finale.':'Awaken little Yubao first, then collect these nine story seals.'));
   const names=[['短句聽力','Sentence listening'],['故事排序','Story sequencing'],['詞語造句','Sentence building']];
   const quests=wrap('div','secret-quests');SecretRules.masterIds.forEach((id,i)=>{const b=button(...names[i],()=>startMaster(id),'quest-link master-link');b.disabled=!open||!SecretRules.masterQuestOpen(secret,id);b.append(wrap('small','',secret.masterCompleted.includes(id)?'✓ 已完成':b.disabled?'尚未開啟':'開始',secret.masterCompleted.includes(id)?'Completed':b.disabled?'Locked':'Start'));quests.append(b);});box.append(quests);
@@ -182,7 +183,7 @@ const Journey=(()=>{
   const hint=wrap('details','lesson-hint');hint.append(wrap('summary','','提示','Hint'));if(ordering)item.tiles.forEach((line,i)=>hint.append(wrap('p','',`${i+1}. ${line.zh}`,line.en)));else hint.append(wrap('p','',item.zh,item.en));panel.append(hint);
   if(m.message)panel.append(wrap('p','quest-feedback',...m.message));if(m.solved)panel.append(button(m.at===2?'完成挑戰':'下一題',m.at===2?'Complete challenge':'Next',masterNext,'primary'));root().append(panel);
  }
- function showMaster(){if(!SecretRules.masterAwake(secret))return;view='collection';render();const slot=root().querySelector('.full-yubao-portrait');Finale.play({id:'yubao-full',title:'語寶・完整覺醒',en:'Yubao, Fully Awakened',art:'assets/yubao-full.png',target:slot,onclose:()=>{secret.masterSeen=true;saveSecret();if(activeTab==='game'){view='collection';render();}}});}
+ function showMaster(){if(!SecretRules.masterAwake(secret))return;view='collection';render();const slot=root().querySelector('.full-yubao-portrait');Finale.play({id:'yubao-full',title:'語寶・完整覺醒',en:'Yubao, Fully Awakened',art:'assets/yubao-full.webp',target:slot,onclose:()=>{secret.masterSeen=true;saveSecret();if(activeTab==='game'){view='collection';render();}}});}
 
 
  function render(){if(!root())return;root().replaceChildren();root().className=`journey-root journey-${view}`;if(view==='library')library();else if(view==='collection')collection();else if(view==='secret')secretHome();else if(view==='secret-quest')secretQuest();else if(view==='master-quest')masterQuest();else if(view==='home')home();else if(view==='read')reader();else if(view==='quiz')quiz();else if(view==='result')result();else if(view==='awaken')awaken();else if(view==='book'){if(full())reader(true);else{view='home';home();}}storeNotice();}

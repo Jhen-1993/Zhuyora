@@ -22,7 +22,7 @@ Progress uses the browser's localStorage key `bopomori-journey-v1`. It is local 
 
 ## Wukong art
 
-Original character generated with the built-in image generation tool, 2026-11-16. Asset: `assets/wukong.png`. Transparent PNG. The website's six-piece reveal uses CSS clipping of the same original image.
+Original character generated with the built-in image generation tool, 2026-11-16. Asset: `assets/wukong.webp`. Transparent PNG. The website's six-piece reveal uses CSS clipping of the same original image.
 
 Generation prompt:
 
