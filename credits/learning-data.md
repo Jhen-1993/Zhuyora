@@ -2,13 +2,11 @@
 
 ## Pronunciation / 發音
 
-`pronunciation/*.wav` contains 1,224 single-syllable synthetic recordings produced locally with Microsoft Hanhan (zh-TW), using explicit SAPI Zhuyin phonemes and tones in SSML. These are synthesized speech, not human teacher recordings. The older phoneme-synthesized files are approximately 0.78–1.29 seconds including silence; many have a short voiced portion. The guided replacements listed below use different recordings. They contain no dictionary explanation. Sound quality and unusual syllables have not all been reviewed by a Mandarin instructor. Neutral tone in isolation is only a demonstration; its natural pitch depends on context.
+The library maps 1,224 syllables. 1157 combination recordings now use Microsoft HsiaoChenNeural (zh-TW) at the provider's normal speaking rate (+0%) and pitch (+0 Hz), stored as pronunciation/normal-dec11-*.mp3. They are complete, untrimmed recordings. No time stretching, pitch shifting, or slowing is applied. The exact 大 (ㄉㄚˋ) sample approved by the site owner is included. This sample approval does not imply that every recording has received human phonetic review.
 
-`audio/F1.WAV`–`F37.WAV` retain the original Ministry of Education symbol recordings. The original dictionary attribute recordings are no longer used as the syllable player or quiz audio. No Ministry recordings were cropped or modified to make the synthetic clips.
+64 uncommon or context-dependent readings still use the previous recordings pending review. This release does not certify the whole library's pronunciation. The original single-symbol Ministry recordings audio/F1.WAV–F37.WAV are unchanged, including first-tone ㄚ、ㄧ、ㄨ. No Ministry audio was cropped or altered.
 
-音節語音為 Microsoft Hanhan 臺灣華語合成音，依明確的注音與聲調產生，非教師真人錄音。單一符號使用教育部原始錄音。原字典單字屬性錄音不再用於組合發音或測驗；未裁切或改作教育部錄音。尚未逐音經華語教師聽審。
-
-Microsoft SSML phoneme reference: https://learn.microsoft.com/azure/ai-services/speech-service/speech-ssml-phonetic-sets
+組合發音使用正常語速的臺灣華語合成音；未拉長、變調或剪掉音節。單個注音保留教育部原始錄音。仍有 64 個罕見或需上下文判斷的讀音保留舊錄音待校對；全庫尚未逐音由華語教師聽審。輕聲的音高需要參考前一個音節，孤立播放僅供辨識。
 
 ## Homophones and English / 同音字與英文
 
@@ -37,9 +35,9 @@ Source: Ministry of Education, R.O.C., Concised Mandarin Dictionary, 2014_202609
 
 Original selected records and original terms are retained in this credits directory. The Ministry data remains under its own CC BY-ND 3.0 TW terms. Zhuyora is an independent website.
 
-Playback update: default 0.75x speed with pitch preservation, two complete passes separated by 650 ms. Speed and repetition are adjustable. Lessons and quizzes wait for the playback sequence to finish. Capitalized CC-CEDICT readings are retained, including 佛 (fo2). Background is solid cream.
+Playback update: normal speed only, two complete passes separated by 650 ms by default. Repetition is adjustable; the obsolete saved 0.75x preference is ignored. Lessons and quizzes wait for the playback sequence to finish. Capitalized CC-CEDICT readings are retained, including 佛 (fo2). Background is solid cream.
 
 2026-12-11: ㄚ（一聲）改用未修改的教育部符號錄音 audio/F22.WAV，取代發聲過短的合成音。自由拼音翻頁時播放目前有效組合，聲調卡依目前組合發音。
 The first-tone ㄚ lesson uses the unchanged Ministry of Education symbol recording. Tone-card playback follows the selected syllable.
 
-2026-12-11 guided update: ㄚ、ㄧ、ㄨ use unchanged Ministry recordings F22/F35/F36. Twelve other guided syllables use Microsoft HsiaoChenNeural (zh-TW), generated from the displayed characters at a reduced speaking rate. These are synthetic examples, not human teacher recordings. The same revised complete syllables are used in free blending. Teaching sequences play each separate symbol file and then the complete syllable; quiz questions play only the complete syllable.
+2026-12-11 guided update: ㄚ、ㄧ、ㄨ use unchanged Ministry recordings F22/F35/F36. Twelve other guided syllables now use Microsoft HsiaoChenNeural (zh-TW), regenerated at normal speaking rate. These are synthetic examples, not human teacher recordings. The same revised complete syllables are used in free blending. Teaching sequences play each separate symbol file and then the complete syllable; quiz questions play only the complete syllable.

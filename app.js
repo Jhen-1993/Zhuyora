@@ -46,13 +46,13 @@ const $=id=>document.getElementById(id);
 function persist(){try{localStorage.setItem('zhuyin-flip-v2',JSON.stringify({state,auto}));}catch{}}
 function status(zh='',en=''){if(!zh)$('audio-status').replaceChildren();else bilingual($('audio-status'),zh,en);}
 let playbackSession=null;
-let audioPrefs={rate:.75,repeat:true};
-try{const saved=JSON.parse(localStorage.getItem('bopomori-audio-v1'));if(saved){if([.75,1].includes(saved.rate))audioPrefs.rate=saved.rate;if(typeof saved.repeat==='boolean')audioPrefs.repeat=saved.repeat;}}catch{}
+let audioPrefs={repeat:true};
+try{const saved=JSON.parse(localStorage.getItem('bopomori-audio-v1'));if(saved){if(typeof saved.repeat==='boolean')audioPrefs.repeat=saved.repeat;}}catch{}
 function saveAudioPrefs(){try{localStorage.setItem('bopomori-audio-v1',JSON.stringify(audioPrefs));}catch{}}
 function stop(){generation++;if(playbackSession)playbackSession.cancel();if(activeAudio){activeAudio.pause();activeAudio=null;}if('speechSynthesis'in window)window.speechSynthesis.cancel();return generation;}
 function recording(path,label,conceal=false,slowPath=null,repeat=audioPrefs.repeat){
- const id=stop(),audio=new Audio(slowPath&&audioPrefs.rate<1?slowPath:path);activeAudio=audio;
- audio.playbackRate=slowPath?1:audioPrefs.rate;audio.preservesPitch=true;audio.webkitPreservesPitch=true;audio.mozPreservesPitch=true;
+ const id=stop(),audio=new Audio(path);activeAudio=audio;
+ audio.playbackRate=1;audio.preservesPitch=true;audio.webkitPreservesPitch=true;audio.mozPreservesPitch=true;
  const total=repeat?2:1;
  return new Promise(resolve=>{
   let ended=false,pass=1,replayTimer=null,stallTimer=null;
@@ -66,14 +66,13 @@ function recording(path,label,conceal=false,slowPath=null,repeat=audioPrefs.repe
  });
 }
 function initAudioControls(){
- $('audio-speed').value=String(audioPrefs.rate);$('audio-repeat').checked=audioPrefs.repeat;
- $('audio-speed').onchange=e=>{audioPrefs.rate=Number(e.target.value)===1?1:.75;saveAudioPrefs();stop();status();};
+ $('audio-repeat').checked=audioPrefs.repeat;
  $('audio-repeat').onchange=e=>{audioPrefs.repeat=e.target.checked;saveAudioPrefs();stop();status();};
  $('audio-stop').onclick=()=>{stop();status();};
 }
 
 function speak(text,label){const id=stop();return new Promise(resolve=>{if(!('speechSynthesis'in window)){status('此音節需裝置中文語音，但瀏覽器不支援。','This syllable needs a device Mandarin voice, which this browser does not support.');resolve(false);return;}
- const run=()=>{if(id!==generation){resolve(false);return;}const voices=speechSynthesis.getVoices();const voice=voices.find(v=>/^zh[-_]TW$/i.test(v.lang))||voices.find(v=>/^zh|^cmn/i.test(v.lang));if(!voice){status('此音節沒有錄音，請安裝裝置中文語音後重試。','No recording is available for this syllable. Install a Mandarin voice on your device and try again.');resolve(false);return;}const u=new SpeechSynthesisUtterance(text);u.voice=voice;u.lang=voice.lang;u.rate=.8;u.onstart=()=>{if(id===generation){status(`裝置語音：${label}`,`Device voice: ${label}`);resolve(true);}else resolve(false);};u.onend=()=>{if(id===generation)status();};u.onerror=e=>{if(id===generation&&e.error!=='interrupted'&&e.error!=='canceled')status('中文語音無法播放，請重試。','Could not play the Mandarin voice. Please try again.');resolve(false);};speechSynthesis.speak(u);};if(speechSynthesis.getVoices().length)run();else setTimeout(run,250);});}
+ const run=()=>{if(id!==generation){resolve(false);return;}const voices=speechSynthesis.getVoices();const voice=voices.find(v=>/^zh[-_]TW$/i.test(v.lang))||voices.find(v=>/^zh|^cmn/i.test(v.lang));if(!voice){status('此音節沒有錄音，請安裝裝置中文語音後重試。','No recording is available for this syllable. Install a Mandarin voice on your device and try again.');resolve(false);return;}const u=new SpeechSynthesisUtterance(text);u.voice=voice;u.lang=voice.lang;u.rate=1;u.onstart=()=>{if(id===generation){status(`裝置語音：${label}`,`Device voice: ${label}`);resolve(true);}else resolve(false);};u.onend=()=>{if(id===generation)status();};u.onerror=e=>{if(id===generation&&e.error!=='interrupted'&&e.error!=='canceled')status('中文語音無法播放，請重試。','Could not play the Mandarin voice. Please try again.');resolve(false);};speechSynthesis.speak(u);};if(speechSynthesis.getVoices().length)run();else setTimeout(run,250);});}
 function key(){return groups.slice(0,3).map((items,i)=>items[state[i]].s.replace('∅','')).join('');}
 function notation(base,t){return t===4?'˙'+base:base+(t===0?'':tones[t].s);}
 function keyLabel(value){const [base,t]=value.split('|');return notation(base,Number(t));}
