@@ -5,7 +5,7 @@ const LESSONS=[
   {key:'ㄚ|0',char:'啊',en:'ah',hint:['張開嘴，放鬆下巴。','Open your mouth and relax your jaw.']},
   {key:'ㄧ|0',char:'衣',en:'clothing',hint:['嘴角向兩側展開。','Spread your lips gently.']},
   {key:'ㄨ|0',char:'屋',en:'house',hint:['嘴唇收圓，向前突出。','Round your lips and bring them forward.']}]},
- {id:'join',zh:'把聲音拼起來',en:'Put sounds together',note:['先聽整個音節，再看它由哪些注音組成。這三個音都是一聲。','Listen to the whole syllable, then look at its parts. All three use tone 1.'],items:[
+ {id:'join',zh:'把聲音拼起來',en:'Put sounds together',note:['先聽每個注音，再聽它們合成一個音。這三個音都是一聲。','Hear each Zhuyin sound, then hear them joined into one syllable. All three use tone 1.'],items:[
   {key:'ㄇㄚ|0',char:'媽',en:'mom',hint:['ㄇ ＋ ㄚ → ㄇㄚ。先閉唇，發聲後張開嘴。','ㄇ + ㄚ → ㄇㄚ. Start with closed lips, then open them while voicing.']},
   {key:'ㄅㄚ|0',char:'八',en:'eight',hint:['ㄅ ＋ ㄚ → ㄅㄚ。雙唇放開，氣流較弱。','ㄅ + ㄚ → ㄅㄚ. Release your lips with little puff of air.']},
   {key:'ㄆㄚ|0',char:'趴',en:'lie face down',hint:['ㄆ ＋ ㄚ → ㄆㄚ。雙唇放開，送出明顯氣流。','ㄆ + ㄚ → ㄆㄚ. Release your lips with a stronger puff of air.']}]},
@@ -36,11 +36,37 @@ function showPracticeMode(mode){stop();status();invalidateLesson();$('quick-game
 function startLesson(index){closeListeningCheck();stop();status();invalidateLesson();learning.last=index;saveLearning();lessonSession={index,card:0,stage:'teach',heard:[],ready:false,busy:false,question:0,answers:[],attempts:[],done:false};$('lesson-home').hidden=true;$('lesson-session').hidden=false;paintLesson();}
 function toneDrawing(t){const svg=node('div','lesson-tone');svg.innerHTML=`<svg viewBox="0 0 122 58" role="img" aria-label="${escapeHTML(english(tones[t].name))}"><path d="M 8 50 H 114" stroke="#d8cdd9" stroke-dasharray="3 5"/><path d="${tones[t].path}" stroke="currentColor" fill="none" stroke-width="4" stroke-linecap="round"/></svg>`;return svg;}
 function itemCard(item,withHint=true){const wrap=node('div','sound-study');const symbol=node('div','lesson-symbol');symbol.textContent=keyLabel(item.key);wrap.append(symbol,node('p','lesson-pinyin',SYLLABLES[item.key].pinyin,''));if(item.tone!==undefined)wrap.append(toneDrawing(item.tone));const example=node('p','lesson-example');example.append(node('span','example-label','例字','Example'),node('strong','',item.char,item.en));wrap.append(example);if(withHint){wrap.append(node('p','mouth-hint',...item.hint));wrap.append(action('看用法','Usage',()=>{showPracticeMode('free');setFromKey(item.key,false);$('homophone-section').scrollIntoView({block:'start',behavior:'auto'});},'usage-link'));}return wrap;}
-async function playLesson(item,hidden=false){if(!lessonSession||lessonSession.busy)return;const s=lessonSession,rev=++lessonRevision;s.busy=true;paintLesson();const ok=await playSyllable(item.key,hidden);if(rev!==lessonRevision||s!==lessonSession||activeTab!=='practice')return;s.busy=false;s.ready=ok;if(ok&&s.stage==='teach'&&!s.heard.includes(s.card))s.heard.push(s.card);paintLesson();}
+function lessonBlend(item){
+ if(!lessonSession||lessonSession.stage!=='teach'||!['join','everyday'].includes(LESSONS[lessonSession.index].id))return [];
+ const symbols=[...item.key.split('|')[0]];
+ const parts=symbols.map(symbol=>{const entry=[...initials,...medials,...finals].find(x=>x.s===symbol);return entry?.audio?{label:symbol,audio:'audio/F'+entry.audio+'.WAV'}:null;});
+ if(parts.length<2||parts.some(x=>!x))return [];
+ return [...parts,{label:keyLabel(item.key)+' → '+item.char,audio:PURE_AUDIO[item.key]}];
+}
+async function playLesson(item,hidden=false){
+ if(!lessonSession||lessonSession.busy)return;
+ const s=lessonSession,rev=++lessonRevision,steps=hidden?[]:lessonBlend(item);
+ s.busy=true;s.ready=false;s.blendStep=-1;paintLesson();
+ let ok=true;
+ if(steps.length){
+  const passes=audioPrefs.repeat?2:1;
+  for(let pass=0;pass<passes&&ok;pass++)for(let i=0;i<steps.length&&ok;i++){
+   if(rev!==lessonRevision||s!==lessonSession||activeTab!=='practice'){ok=false;break;}
+   s.blendStep=i;paintLesson();
+   const pending=recording(steps[i].audio,steps[i].label,false,null,false),token=generation;
+   ok=await pending;
+   if(token!==generation)ok=false;
+  }
+ }else ok=await playSyllable(item.key,hidden);
+ if(rev!==lessonRevision||s!==lessonSession||activeTab!=='practice')return;
+ s.busy=false;s.ready=ok;s.blendStep=-1;
+ if(ok&&s.stage==='teach'&&!s.heard.includes(s.card))s.heard.push(s.card);
+ paintLesson();
+}
 function paintLesson(){const s=lessonSession;if(!s)return;const lesson=LESSONS[s.index],root=$('lesson-session');root.replaceChildren();const top=node('div','lesson-top');top.append(action('課程','Lessons',learningHome,'back-button'),node('span','',lesson.zh,lesson.en));root.append(top);
  if(s.stage==='complete'){root.append(node('div','finish-flower','✿',''),node('h2','','這一課完成了','Lesson complete'),node('p','lesson-note','你可以用已學過的聲音做一個短測驗，或繼續下一課。','Try a short listening check with sounds you have learned, or continue to the next lesson.'));const bar=node('div','lesson-actions');bar.append(action('再學一次','Review',()=>startLesson(s.index)),action('聽音小測驗','Listening check',()=>openListeningCheck()));if(s.index<LESSONS.length-1)bar.append(action('下一課','Next lesson',()=>startLesson(s.index+1),'primary'));else bar.append(action('故事冒險','Story adventure',()=>activateTab('game'),'primary'));root.append(bar);return;}
  const teaching=s.stage==='teach',item=lesson.items[teaching?s.card:s.order[s.question]];root.append(node('p','stage-label',teaching?`認識 ${s.card+1} / ${lesson.items.length}`:`練習 ${s.question+1} / ${lesson.items.length}`,teaching?'Learn · look and listen':'Practise · listen and choose'));
- if(teaching){root.append(node('p','lesson-note',...lesson.note),itemCard(item));const listen=action('聽發音','Listen',()=>playLesson(item),'primary lesson-listen');listen.disabled=s.busy;root.append(listen,node('p','repeat-note','聽完後，自己跟著念一次。','After listening, say it aloud.'));const bar=node('div','lesson-actions');const back=action('上一個','Back',()=>{stop();status();invalidateLesson();s.card--;paintLesson();});back.disabled=s.card===0;const next=action(s.card===lesson.items.length-1?'開始練習':'下一個',s.card===lesson.items.length-1?'Practise':'Next',()=>{if(!s.heard.includes(s.card))return;stop();status();invalidateLesson();if(s.card===lesson.items.length-1){s.stage='practice';s.order=Quiz.shuffle(lesson.items.map((_,i)=>i));}else s.card++;paintLesson();},'primary');next.disabled=!s.heard.includes(s.card);bar.append(back,next);root.append(bar);return;}
+ if(teaching){root.append(node('p','lesson-note',...lesson.note),itemCard(item));const steps=lessonBlend(item);if(steps.length){const row=node('div','blend-steps');row.setAttribute('aria-label','拼音步驟 / Blending steps');steps.forEach((step,i)=>{if(i)row.append(node('span','blend-arrow','→',''));const part=node('span','blend-part'+(s.busy&&s.blendStep===i?' is-speaking':''),step.label,'');part.setAttribute('aria-current',String(s.busy&&s.blendStep===i));row.append(part);});root.append(row);}const listen=action(steps.length?'聽拼合':'聽發音',steps.length?'Listen & blend':'Listen',()=>playLesson(item),'primary lesson-listen');listen.disabled=s.busy;root.append(listen,node('p','repeat-note','聽完後，自己跟著念一次。','After listening, say it aloud.'));const bar=node('div','lesson-actions');const back=action('上一個','Back',()=>{stop();status();invalidateLesson();s.card--;paintLesson();});back.disabled=s.card===0;const next=action(s.card===lesson.items.length-1?'開始練習':'下一個',s.card===lesson.items.length-1?'Practise':'Next',()=>{if(!s.heard.includes(s.card))return;stop();status();invalidateLesson();if(s.card===lesson.items.length-1){s.stage='practice';s.order=Quiz.shuffle(lesson.items.map((_,i)=>i));}else s.card++;paintLesson();},'primary');next.disabled=!s.heard.includes(s.card);bar.append(back,next);root.append(bar);return;}
  const answered=s.answers[s.question]===true;const play=action('再聽一次','Listen',()=>playLesson(item,true),'primary lesson-listen');play.disabled=s.busy;root.append(play,node('p','lesson-note','選出你聽到的注音。需要提示時，可以看剛剛的字卡。','Choose the Zhuyin you hear. Open the hint to see the card again.'));
  if(!s.options||s.optionsQuestion!==s.question){const other=Quiz.shuffle(lesson.items.filter(x=>x.key!==item.key))[0];s.options=Quiz.shuffle([item,other]);s.optionsQuestion=s.question;}
  const choices=node('div','game-choices');for(const opt of s.options){const b=node('button','choice');b.textContent=keyLabel(opt.key);b.disabled=!s.ready||answered||s.busy;if(answered&&opt.key===item.key)b.classList.add('correct');b.onclick=()=>{if(!s.ready||answered)return;stop();status();s.attempts[s.question]=(s.attempts[s.question]||0)+1;if(opt.key===item.key)s.answers[s.question]=true;paintLesson();};choices.append(b);}root.append(choices);

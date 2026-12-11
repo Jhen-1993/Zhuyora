@@ -2,7 +2,7 @@
 
 ## Pronunciation / 發音
 
-`pronunciation/*.wav` contains 1,224 single-syllable synthetic recordings produced locally with Microsoft Hanhan (zh-TW), using explicit SAPI Zhuyin phonemes and tones in SSML. These are synthesized speech, not human teacher recordings. Each file is approximately 0.78–1.29 seconds. They contain no dictionary explanation. Sound quality and unusual syllables have not all been reviewed by a Mandarin instructor. Neutral tone in isolation is only a demonstration; its natural pitch depends on context.
+`pronunciation/*.wav` contains 1,224 single-syllable synthetic recordings produced locally with Microsoft Hanhan (zh-TW), using explicit SAPI Zhuyin phonemes and tones in SSML. These are synthesized speech, not human teacher recordings. The older phoneme-synthesized files are approximately 0.78–1.29 seconds including silence; many have a short voiced portion. The guided replacements listed below use different recordings. They contain no dictionary explanation. Sound quality and unusual syllables have not all been reviewed by a Mandarin instructor. Neutral tone in isolation is only a demonstration; its natural pitch depends on context.
 
 `audio/F1.WAV`–`F37.WAV` retain the original Ministry of Education symbol recordings. The original dictionary attribute recordings are no longer used as the syllable player or quiz audio. No Ministry recordings were cropped or modified to make the synthetic clips.
 
@@ -41,3 +41,5 @@ Playback update: default 0.75x speed with pitch preservation, two complete passe
 
 2026-12-11: ㄚ（一聲）改用未修改的教育部符號錄音 audio/F22.WAV，取代發聲過短的合成音。自由拼音翻頁時播放目前有效組合，聲調卡依目前組合發音。
 The first-tone ㄚ lesson uses the unchanged Ministry of Education symbol recording. Tone-card playback follows the selected syllable.
+
+2026-12-11 guided update: ㄚ、ㄧ、ㄨ use unchanged Ministry recordings F22/F35/F36. Twelve other guided syllables use Microsoft HsiaoChenNeural (zh-TW), generated from the displayed characters at a reduced speaking rate. These are synthetic examples, not human teacher recordings. The same revised complete syllables are used in free blending. Teaching sequences play each separate symbol file and then the complete syllable; quiz questions play only the complete syllable.

@@ -50,10 +50,10 @@ let audioPrefs={rate:.75,repeat:true};
 try{const saved=JSON.parse(localStorage.getItem('bopomori-audio-v1'));if(saved){if([.75,1].includes(saved.rate))audioPrefs.rate=saved.rate;if(typeof saved.repeat==='boolean')audioPrefs.repeat=saved.repeat;}}catch{}
 function saveAudioPrefs(){try{localStorage.setItem('bopomori-audio-v1',JSON.stringify(audioPrefs));}catch{}}
 function stop(){generation++;if(playbackSession)playbackSession.cancel();if(activeAudio){activeAudio.pause();activeAudio=null;}if('speechSynthesis'in window)window.speechSynthesis.cancel();return generation;}
-function recording(path,label,conceal=false,slowPath=null){
+function recording(path,label,conceal=false,slowPath=null,repeat=audioPrefs.repeat){
  const id=stop(),audio=new Audio(slowPath&&audioPrefs.rate<1?slowPath:path);activeAudio=audio;
  audio.playbackRate=slowPath?1:audioPrefs.rate;audio.preservesPitch=true;audio.webkitPreservesPitch=true;audio.mozPreservesPitch=true;
- const total=audioPrefs.repeat?2:1;
+ const total=repeat?2:1;
  return new Promise(resolve=>{
   let ended=false,pass=1,replayTimer=null,stallTimer=null;
   const finish=ok=>{if(ended)return;ended=true;clearTimeout(replayTimer);clearTimeout(stallTimer);audio.onended=null;audio.onerror=null;audio.pause();if(activeAudio===audio)activeAudio=null;if(playbackSession?.id===id)playbackSession=null;if(id===generation||!playbackSession)$('audio-stop').hidden=true;resolve(ok);};
