@@ -2,11 +2,13 @@
 
 ## Pronunciation / 發音
 
-The library maps 1,224 syllables. 1157 combination recordings now use Microsoft HsiaoChenNeural (zh-TW) at the provider's normal speaking rate (+0%) and pitch (+0 Hz), stored as pronunciation/normal-dec11-*.mp3. They are complete, untrimmed recordings. No time stretching, pitch shifting, or slowing is applied. The exact 大 (ㄉㄚˋ) sample approved by the site owner is included. This sample approval does not imply that every recording has received human phonetic review.
+The library maps 1,224 syllables. 1155 combination recordings now use Microsoft HsiaoChenNeural (zh-TW) at the provider's normal speaking rate (+0%) and pitch (+0 Hz), stored as pronunciation/normal-dec11-*.mp3. They are complete, untrimmed recordings. No time stretching, pitch shifting, or slowing is applied. The exact 大 (ㄉㄚˋ) sample approved by the site owner is included. This sample approval does not imply that every recording has received human phonetic review.
 
-64 uncommon or context-dependent readings still use the previous recordings pending review. This release does not certify the whole library's pronunciation. The original single-symbol Ministry recordings audio/F1.WAV–F37.WAV are unchanged, including first-tone ㄚ、ㄧ、ㄨ. No Ministry audio was cropped or altered.
+44 uncommon or context-dependent readings still use the previous recordings pending review. This release does not certify the whole library's pronunciation. The original single-symbol Ministry recordings audio/F1.WAV–F37.WAV are unchanged, including first-tone ㄚ、ㄧ、ㄨ. No Ministry audio was cropped or altered.
 
-組合發音使用正常語速的臺灣華語合成音；未拉長、變調或剪掉音節。單個注音保留教育部原始錄音。仍有 64 個罕見或需上下文判斷的讀音保留舊錄音待校對；全庫尚未逐音由華語教師聽審。輕聲的音高需要參考前一個音節，孤立播放僅供辨識。
+組合發音使用正常語速的臺灣華語合成音；未拉長、變調或剪掉音節。單個注音保留教育部原始錄音。仍有 44 個罕見或需上下文判斷的讀音保留舊錄音待校對；全庫尚未逐音由華語教師聽審。22 個輕聲音節改用完整例詞或短句，畫面標明目標字；音檔未裁切、拉長或變調。網站作者已確認「好嗎」自然完整，其餘例句仍不等同逐音人工聽審。
+
+Neutral-tone update: 22 full-context recordings in pronunciation/neutral-dec11-*.mp3, HsiaoChenNeural (zh-TW), +0% rate and +0 Hz pitch. These replace isolated neutral syllables; metadata in NEUTRAL_EXAMPLES identifies the spoken phrase and target. The site owner approved the exact 好嗎 recording. Other examples have structural checks, not individual human phonetic approval.
 
 ## Homophones and English / 同音字與英文
 
