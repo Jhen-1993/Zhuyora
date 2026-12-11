@@ -6,9 +6,11 @@ The library maps 1,224 syllables. 1155 combination recordings now use Microsoft 
 
 44 uncommon or context-dependent readings still use the previous recordings pending review. This release does not certify the whole library's pronunciation. The original single-symbol Ministry recordings audio/F1.WAV–F37.WAV are unchanged, including first-tone ㄚ、ㄧ、ㄨ. No Ministry audio was cropped or altered.
 
-組合發音使用正常語速的臺灣華語合成音；未拉長、變調或剪掉音節。單個注音保留教育部原始錄音。仍有 44 個罕見或需上下文判斷的讀音保留舊錄音待校對；全庫尚未逐音由華語教師聽審。22 個輕聲音節改用完整例詞或短句，畫面標明目標字；音檔未裁切、拉長或變調。網站作者已確認「好嗎」自然完整，其餘例句仍不等同逐音人工聽審。
+組合發音使用正常語速的臺灣華語合成音；未拉長、變調或剪掉音節。單個注音保留教育部原始錄音。仍有 44 個罕見或需上下文判斷的讀音保留舊錄音待校對；全庫尚未逐音由華語教師聽審。22 個輕聲音節使用 CNS11643 全字庫女聲單音，按輕聲音節編號配對；只轉換為瀏覽器相容的 PCM16 WAV，不剪裁、不拉長、不改變音高或速度。
 
-Neutral-tone update: 22 full-context recordings in pronunciation/neutral-dec11-*.mp3, HsiaoChenNeural (zh-TW), +0% rate and +0 Hz pitch. These replace isolated neutral syllables; metadata in NEUTRAL_EXAMPLES identifies the spoken phrase and target. The site owner approved the exact 好嗎 recording. Other examples have structural checks, not individual human phonetic approval.
+Neutral-tone update: 22 isolated female syllable recordings from CNS11643, matched by explicit neutral-tone filenames (F_lo5.wav, etc.), replace the rejected sentence synthesis. Only sample-format conversion to PCM16 WAV is applied, preserving sample rate, channels, duration and full onset/tail. No time stretching, pitch shifting or trimming. Source mappings: [neutral-audio-sources.json](neutral-audio-sources.json).
+
+來源出處：數位發展部，CNS11643中文標準交換碼全字庫網站，https://www.cns11643.gov.tw 。依政府資料開放授權條款第 1 版利用；授權聲明：https://www.cns11643.gov.tw/pageView.jsp?ID=59 。本站為獨立學習網站，來源機關未背書本站。
 
 ## Homophones and English / 同音字與英文
 

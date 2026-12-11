@@ -1,0 +1,184 @@
+{
+  "provider": "數位發展部 CNS11643中文標準交換碼全字庫網站",
+  "license": "政府資料開放授權條款第1版",
+  "licenseUrl": "https://www.cns11643.gov.tw/pageView.jsp?ID=59",
+  "conversion": "PCM16 WAV only; source sample rate, channels and number of samples preserved",
+  "sources": [
+    {
+      "key": "ㄅㄚ|4",
+      "target": "吧",
+      "filename": "F_ba5.wav",
+      "url": "https://www.cns11643.gov.tw/voice/female2/F_ba5.wav",
+      "seconds": 0.8999583333333333,
+      "sha256": "ddc71641f16a8f66d19d230880195956a03283f998779d81c4d3a97891377112"
+    },
+    {
+      "key": "ㄇㄚ|4",
+      "target": "嗎",
+      "filename": "F_ma5.wav",
+      "url": "https://www.cns11643.gov.tw/voice/female2/F_ma5.wav",
+      "seconds": 0.9185833333333333,
+      "sha256": "a271a1e6ce2dce1dee4a66939600ee430923ecf9fd20c0b3cd00bb9613eaa8db"
+    },
+    {
+      "key": "ㄇㄜ|4",
+      "target": "麼",
+      "filename": "F_me5.wav",
+      "url": "https://www.cns11643.gov.tw/voice/female2/F_me5.wav",
+      "seconds": 0.7712708333333333,
+      "sha256": "29da31e4bfcbbab17573aabfc51c23f074e6ab0453e6792bcbcbd40991e7b7e5"
+    },
+    {
+      "key": "ㄉㄜ|4",
+      "target": "的",
+      "filename": "F_de5.wav",
+      "url": "https://www.cns11643.gov.tw/voice/female2/F_de5.wav",
+      "seconds": 0.9887708333333334,
+      "sha256": "818d8af18729ca13b073ebfd35da56eae2516aac55644d8ce1e008bdd9081046"
+    },
+    {
+      "key": "ㄋㄚ|4",
+      "target": "哪",
+      "filename": "F_na5.wav",
+      "url": "https://www.cns11643.gov.tw/voice/female2/F_na5.wav",
+      "seconds": 1.0764166666666666,
+      "sha256": "2b45a09b6280db5ce091d122d238cbda4b7f6812ecb4c1b3c7a92936206a988e"
+    },
+    {
+      "key": "ㄋㄜ|4",
+      "target": "呢",
+      "filename": "F_ne5.wav",
+      "url": "https://www.cns11643.gov.tw/voice/female2/F_ne5.wav",
+      "seconds": 1,
+      "sha256": "d185f0ffbe7e4bc1a4f48acd312b3f112d812b364fc07101345a42104a707d0a"
+    },
+    {
+      "key": "ㄌㄚ|4",
+      "target": "啦",
+      "filename": "F_la5.wav",
+      "url": "https://www.cns11643.gov.tw/voice/female2/F_la5.wav",
+      "seconds": 1.1995625,
+      "sha256": "43cf6960d9907c3f0d93bcd88e36f75da2af83dbc0d340a98bd064c2f7757945"
+    },
+    {
+      "key": "ㄌㄛ|4",
+      "target": "咯",
+      "filename": "F_lo5.wav",
+      "url": "https://www.cns11643.gov.tw/voice/female2/F_lo5.wav",
+      "seconds": 0.8684166666666666,
+      "sha256": "c5b38c5ee735b27a17285c89fc733b20ff83a9b2801db88a42325fc2ee33e7f0"
+    },
+    {
+      "key": "ㄌㄜ|4",
+      "target": "了",
+      "filename": "F_le5.wav",
+      "url": "https://www.cns11643.gov.tw/voice/female2/F_le5.wav",
+      "seconds": 0.9614583333333333,
+      "sha256": "f907a384ba1b06c44c4f597014bb3fc3356c46f52ebe5adabeaebf3485174fe4"
+    },
+    {
+      "key": "ㄌㄧ|4",
+      "target": "哩",
+      "filename": "F_li5.wav",
+      "url": "https://www.cns11643.gov.tw/voice/female2/F_li5.wav",
+      "seconds": 0.9532083333333333,
+      "sha256": "3799ff7b0f4d109c017789207f93e4358a809a779df661887a32fd62ac16b309"
+    },
+    {
+      "key": "ㄏㄨㄛ|4",
+      "target": "和",
+      "filename": "F_huo5.wav",
+      "url": "https://www.cns11643.gov.tw/voice/female2/F_huo5.wav",
+      "seconds": 1.2366875,
+      "sha256": "5fc648444d47d810a1f25b5f44b18f10a40f60b3a5479e544521adfb1c0edeff"
+    },
+    {
+      "key": "ㄓㄜ|4",
+      "target": "著",
+      "filename": "F_zhe5.wav",
+      "url": "https://www.cns11643.gov.tw/voice/female2/F_zhe5.wav",
+      "seconds": 0.74975,
+      "sha256": "c412d525678e6653b790d3322f008a611625fa330800747fb1d59c8d7cf4c2f4"
+    },
+    {
+      "key": "ㄕ|4",
+      "target": "匙",
+      "filename": "F_shi5.wav",
+      "url": "https://www.cns11643.gov.tw/voice/female2/F_shi5.wav",
+      "seconds": 0.83825,
+      "sha256": "0ff2a432fa5db3cbb0d4bfa820d79f070c030ad210cbc6a491421bacce841491"
+    },
+    {
+      "key": "ㄕㄤ|4",
+      "target": "裳",
+      "filename": "F_shang5.wav",
+      "url": "https://www.cns11643.gov.tw/voice/female2/F_shang5.wav",
+      "seconds": 1.17578231292517,
+      "sha256": "510d11ce9ee3f3c09f037ebe4fadfa95a997c2036e73450475ab84973e7457d8"
+    },
+    {
+      "key": "ㄚ|4",
+      "target": "啊",
+      "filename": "F_a5.wav",
+      "url": "https://www.cns11643.gov.tw/voice/female2/F_a5.wav",
+      "seconds": 0.8721041666666667,
+      "sha256": "b6345baf1ca211f8ac8e7d46fd2152364b5ef273f206130c887166fb9faf201f"
+    },
+    {
+      "key": "ㄣ|4",
+      "target": "嗯",
+      "filename": "F_en5.wav",
+      "url": "https://www.cns11643.gov.tw/voice/female2/F_en5.wav",
+      "seconds": 1.0589791666666666,
+      "sha256": "e7427cf7b5db42a0f94d6866782bca28b2b6ed622c130e0e175f7b6809a9bfbb"
+    },
+    {
+      "key": "ㄧㄚ|4",
+      "target": "呀",
+      "filename": "F_ya5.wav",
+      "url": "https://www.cns11643.gov.tw/voice/female2/F_ya5.wav",
+      "seconds": 0.9117913832199547,
+      "sha256": "a51094ee4dbda58af86cfe61b5ab544ce0e6c1717c820a6d5d5f189113b6812e"
+    },
+    {
+      "key": "ㄧㄝ|4",
+      "target": "吔",
+      "filename": "F_ye5.wav",
+      "url": "https://www.cns11643.gov.tw/voice/female2/F_ye5.wav",
+      "seconds": 1.0994166666666667,
+      "sha256": "0a27420234b67219edbae9cb8ae367a891c910b3ed26c6eb21f06b480e4768a5"
+    },
+    {
+      "key": "ㄨㄚ|4",
+      "target": "哇",
+      "filename": "F_wa5.wav",
+      "url": "https://www.cns11643.gov.tw/voice/female2/F_wa5.wav",
+      "seconds": 1,
+      "sha256": "0af566ed6f143628e678eeb458298d8edd14bdecc36e41fde6049129ab7b8650"
+    },
+    {
+      "key": "ㄊㄡ|4",
+      "target": "頭",
+      "filename": "F_tou5.wav",
+      "url": "https://www.cns11643.gov.tw/voice/female2/F_tou5.wav",
+      "seconds": 0.8586666666666667,
+      "sha256": "9e1cac75402a9071dfec62eb13f3df751d080f008f3f121f6e97656b3f43544a"
+    },
+    {
+      "key": "ㄗ|4",
+      "target": "子",
+      "filename": "F_zi5.wav",
+      "url": "https://www.cns11643.gov.tw/voice/female2/F_zi5.wav",
+      "seconds": 1,
+      "sha256": "6b2985c0659854ab20ec4501e0f4a6405357daf30d5843df6b2050723a08c3ea"
+    },
+    {
+      "key": "ㄇㄣ|4",
+      "target": "們",
+      "filename": "F_men5.wav",
+      "url": "https://www.cns11643.gov.tw/voice/female2/F_men5.wav",
+      "seconds": 1.0105625,
+      "sha256": "42d3ae49f8cee3767595a80bddde1cc539b94fdfd5992547cd0e5e99b29f889d"
+    }
+  ]
+}
