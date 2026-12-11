@@ -2,13 +2,13 @@
 
 ## Pronunciation / 發音
 
-`pronunciation/*.wav` contains 1,224 single-syllable synthetic recordings produced locally with Microsoft Hanhan (zh-TW), using explicit SAPI Zhuyin phonemes and tones in SSML. These are synthesized speech, not human teacher recordings. The older phoneme-synthesized files are approximately 0.78–1.29 seconds including silence; many have a short voiced portion. The guided replacements listed below use different recordings. They contain no dictionary explanation. Sound quality and unusual syllables have not all been reviewed by a Mandarin instructor. Neutral tone in isolation is only a demonstration; its natural pitch depends on context.
+The library contains 1,224 syllable mappings. On 2026-12-11, 1033 older short clips were replaced with Microsoft Hanhan (zh-TW) speech generated from matching dictionary characters at a slower synthesis rate. These replacements are in pronunciation/tone-dec11-*.mp3. Leading and trailing near-silence was trimmed with 120 ms / 220 ms safety margins. Each final MP3 was decoded and checked for audible duration. The previous explicit-phoneme synthesis was found to produce identical output for some distinct readings and is no longer treated as a reliable pronunciation guarantee.
 
-`audio/F1.WAV`–`F37.WAV` retain the original Ministry of Education symbol recordings. The original dictionary attribute recordings are no longer used as the syllable player or quiz audio. No Ministry recordings were cropped or modified to make the synthetic clips.
+176 old syllable clips remain pending replacement because of polyphonic characters, duplicate output for different readings, or failed synthesis. The code checks playback and audio integrity; it does not certify every Mandarin tone or accent. Full-library phonetic review is not complete. Neutral tone in isolation is only a demonstration; its pitch depends on context.
 
-音節語音為 Microsoft Hanhan 臺灣華語合成音，依明確的注音與聲調產生，非教師真人錄音。單一符號使用教育部原始錄音。原字典單字屬性錄音不再用於組合發音或測驗；未裁切或改作教育部錄音。尚未逐音經華語教師聽審。
+單音節錄音為臺灣華語合成音，非教師真人錄音。本次替換 1033 段過短錄音；仍有 176 段舊音待更換與逐音複核，不能視為全庫已校正。音檔長度檢查不等於聲調正確性審核。
 
-Microsoft SSML phoneme reference: https://learn.microsoft.com/azure/ai-services/speech-service/speech-ssml-phonetic-sets
+The original Ministry of Education symbol recordings audio/F1.WAV–F37.WAV are unchanged. ㄚ、ㄧ、ㄨ use the Ministry recordings in their first-tone guided examples. Twelve other guided examples retain Microsoft HsiaoChenNeural (zh-TW). Ministry dictionary attribute recordings are not used or cropped for syllable playback.
 
 ## Homophones and English / 同音字與英文
 
