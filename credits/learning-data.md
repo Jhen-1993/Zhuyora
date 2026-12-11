@@ -38,3 +38,6 @@ Source: Ministry of Education, R.O.C., Concised Mandarin Dictionary, 2014_202609
 Original selected records and original terms are retained in this credits directory. The Ministry data remains under its own CC BY-ND 3.0 TW terms. Zhuyora is an independent website.
 
 Playback update: default 0.75x speed with pitch preservation, two complete passes separated by 650 ms. Speed and repetition are adjustable. Lessons and quizzes wait for the playback sequence to finish. Capitalized CC-CEDICT readings are retained, including 佛 (fo2). Background is solid cream.
+
+2026-12-11: ㄚ（一聲）改用未修改的教育部符號錄音 audio/F22.WAV，取代發聲過短的合成音。自由拼音翻頁時播放目前有效組合，聲調卡依目前組合發音。
+The first-tone ㄚ lesson uses the unchanged Ministry of Education symbol recording. Tone-card playback follows the selected syllable.
